@@ -79,7 +79,7 @@ tbody tr:hover td{background:rgba(91,130,255,.08)}
 .ex{background:#0d1a42;border-radius:12px}
 #edge{width:22px}
 #edge::after{content:"›";color:#fff;font-size:1.5rem;position:absolute;top:50%;left:6px;transform:translateY(-50%)}
-:root,:root[data-tema="laranja"]{--bg:#171518;--card:#211e24;--card2:#1b181e;--ink:#f3ede6;--mute:#b3a9a0;--line:#3a343c;--acc:#ff8a3d;--acc2:#ff5e62;--accT:#1a1209;--glow:rgba(255,138,61,.35);--soft:rgba(255,138,61,.08);--fx1:rgba(255,138,61,.16);--fx2:rgba(255,94,98,.10);--ok:#4ade80;--bad:#ff7b72}
+:root,:root[data-tema="laranja"]{--bg:#13151f;--card:#1c1f2e;--card2:#181b28;--ink:#f1eee9;--mute:#a7a9bd;--line:#2d3350;--c2:#35b6a6;--c3:#6a9bf0;--c4:#e0709e;--acc:#ff8a3d;--acc2:#ff5e62;--accT:#1a1209;--glow:rgba(255,138,61,.35);--soft:rgba(255,138,61,.08);--fx1:rgba(255,138,61,.16);--fx2:rgba(255,94,98,.10);--ok:#4ade80;--bad:#ff7b72}
 :root[data-tema="royal"]{--bg:#0a1330;--card:#111e45;--card2:#0d1a42;--ink:#e8edff;--mute:#9aa8d6;--line:#25356b;--acc:#5b82ff;--acc2:#2a4bd0;--accT:#fff;--glow:rgba(91,130,255,.4);--soft:rgba(91,130,255,.08);--fx1:rgba(27,59,168,.9);--fx2:rgba(20,48,127,.9);--ok:#5fd39b;--bad:#ff8a80}
 :root[data-tema="esmeralda"]{--bg:#0e1a17;--card:#152622;--card2:#11201d;--ink:#e6f4ef;--mute:#9bbdb3;--line:#274238;--acc:#2dd4a0;--acc2:#14a37f;--accT:#07211a;--glow:rgba(45,212,160,.35);--soft:rgba(45,212,160,.08);--fx1:rgba(45,212,160,.14);--fx2:rgba(20,163,127,.10);--ok:#7ee787;--bad:#ff8a80}
 :root[data-tema="roxo"]{--bg:#17112a;--card:#211a3a;--card2:#1b1531;--ink:#efe9ff;--mute:#b6a9dc;--line:#382d63;--acc:#a78bfa;--acc2:#7c5cf0;--accT:#130b2b;--glow:rgba(167,139,250,.38);--soft:rgba(167,139,250,.08);--fx1:rgba(167,139,250,.16);--fx2:rgba(124,92,240,.12);--ok:#6ee7a8;--bad:#ff8a80}
@@ -110,6 +110,72 @@ tbody tr:hover td{background:var(--soft)}
 #pdoc{margin-top:16px;padding:20px;background:#fff;color:#1a1a1a;border-radius:12px}#pdoc h3{margin:0 0 8px}#pdoc th{color:#555}#pdoc td,#pdoc th{border-bottom:1px solid #ddd;padding:8px 6px}#pdoc table{min-width:0}
 .bar{display:grid;grid-template-columns:130px 1fr 100px;gap:10px;align-items:center;margin:8px 0}.bl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bt{height:14px;background:var(--bg);border-radius:8px;overflow:hidden}.bt i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:8px}.bar b{text-align:right}.gh{margin:18px 0 4px;font-size:1rem;color:var(--acc)}
 @media print{body *{visibility:hidden}#pdoc,#pdoc *{visibility:visible}#pdoc{position:absolute;left:0;top:0;width:100%;border-radius:0}body{background:#fff!important}}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;align-items:start}
+.sumbox{position:sticky;top:12px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--bg)}
+@media(max-width:900px){.two{grid-template-columns:1fr}.sumbox{position:static}}
+.fc{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.fc h3{margin:0 0 10px;font-size:1rem;color:var(--acc)}
+#res{display:none}
+.pb.sug b.pos{color:var(--ok)}.pb.sug b.neg{color:var(--bad)}
+.stackbar{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:14px 0 8px;background:var(--card)}.stackbar i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.78rem;color:var(--mute)}
+.dl{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.two{display:flex;flex-direction:column;gap:16px}.col2{order:-1}
+.sumbox{position:static;background:linear-gradient(135deg,var(--card),var(--bg));border-color:var(--acc)}
+.pv{grid-template-columns:1.5fr 1fr 1fr}.pv .pb{grid-column:auto!important}
+@media(max-width:700px){.pv{grid-template-columns:1fr 1fr}.pv .pb:first-child{grid-column:1/-1!important}}
+.pb{padding:16px 18px}.pb b{font-size:2.1rem}
+#det{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}#det .gh{grid-column:1/-1}#det .dl{display:block;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}#det .dl span{display:block;font-size:.75rem;color:var(--mute)}#det .dl b{font-size:1.05rem}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+.step{padding:16px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.step h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:1.02rem}
+.step h3 i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--accT);background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.step .grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.step .grid>:not(label){grid-column:1/-1}
+.evr{display:block;color:var(--acc);font-size:.8rem}
+main{padding-bottom:100px}
+#mini{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:15;display:none;align-items:center;gap:16px;padding:10px 14px 10px 18px;border-radius:999px;background:var(--card);border:1px solid var(--acc);box-shadow:0 8px 28px rgba(0,0,0,.55);max-width:calc(100vw - 24px)}
+#mini span{font-size:.75rem;color:var(--mute);display:block}#mini b{font-size:1.05rem}
+:root[data-tema="claro"]{--bg:#f4f1ec;--card:#fffdf9;--card2:#fffdf9;--ink:#26221d;--mute:#6f675d;--line:#ddd6ca;--acc:#d9742a;--acc2:#d9742a;--accT:#fff;--glow:transparent;--soft:rgba(217,116,42,.08);--fx1:transparent;--fx2:transparent;--ok:#2f7d4f;--bad:#b3392f}
+main{max-width:1400px;padding:24px 28px 100px 36px}
+body{background:var(--bg)}
+h1{background:none;color:var(--ink);-webkit-text-fill-color:var(--ink);font-size:1.8rem;font-weight:700;letter-spacing:-.01em}
+.logo{background:var(--acc);box-shadow:none;border-radius:10px;font-size:1rem;font-weight:700;color:var(--accT);width:46px;height:46px}
+.stat,.card,.sumbox{background:var(--card);box-shadow:none;border:1px solid var(--line);border-radius:10px}
+.stat b{color:var(--ink)}
+h2{font-size:1.15rem}h2::after{background:var(--line);height:1px;opacity:1}
+input,select{border-radius:8px}input:focus,select:focus{box-shadow:none;outline:2px solid var(--acc);outline-offset:0;border-color:var(--acc)}
+button{border-radius:8px}button:hover{transform:none}
+button.p{background:var(--acc);box-shadow:none}button.p:hover{background:var(--acc);filter:brightness(1.08)}
+#nav{background:var(--card)}#nav button[aria-current=true]{background:var(--acc);box-shadow:none}
+.seg button[aria-pressed=true]{background:var(--acc)}
+.pb{border-radius:10px;box-shadow:none;background:var(--acc)}.pb.t2,.pb.sug{background:var(--bg);border:1px solid var(--line)}
+.step{border-radius:10px;background:var(--bg)}
+.step h3 i{background:var(--acc);width:24px;height:24px;font-size:.85rem}
+.fc{border-radius:10px}.res div{border-radius:8px}
+th{text-transform:none;letter-spacing:0;font-size:.8rem;color:var(--mute)}
+#mini{border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.35);border-color:var(--line)}
+#edge{width:14px;background:var(--card);border-right:1px solid var(--line);opacity:1}#edge::after{color:var(--mute);left:3px}
+.dot[aria-pressed=true]{box-shadow:none;border-color:var(--ink)}
+.info{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.info h3{margin:0 0 4px;font-size:1.02rem}
+.vchart{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;margin:14px 0 18px}
+.vc{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.vb{height:180px;width:100%;display:flex;align-items:flex-end;background:var(--card);border-radius:6px}.vb i{display:block;width:100%;border-radius:6px 6px 0 0}
+.vc span{font-size:.78rem;color:var(--mute)}.vc em{font-style:normal;font-size:.8rem}.vc b{font-size:.85rem}
+@media(max-width:700px){.vchart{grid-template-columns:repeat(4,1fr)}}
+.col1{display:flex;flex-direction:column;gap:16px}
+.logo svg{width:28px;height:28px}.logo img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.ic{width:18px;height:18px;margin-right:10px;flex:none}
+#nav button{display:flex;align-items:center}
+#nav button[data-t=nova] .ic,#nav button[data-t=maq] .ic{color:var(--acc)}
+#nav button[data-t=estoque] .ic,#nav button[data-t=roi] .ic{color:var(--c2)}
+#nav button[data-t=salvas] .ic,#nav button[data-t=prop] .ic{color:var(--c3)}
+#nav button[data-t=canais] .ic,#nav button[data-t=painel] .ic{color:var(--c4)}
+#nav button[aria-current=true] .ic{color:var(--accT)}
+.step{border-top:3px solid var(--line)}.s1{border-top-color:var(--acc)}.s2{border-top-color:var(--c2)}.s3{border-top-color:var(--c3)}.s4{border-top-color:var(--c4)}
+.s1 h3 i{background:var(--acc)}.s2 h3 i{background:var(--c2)}.s3 h3 i{background:var(--c3)}.s4 h3 i{background:var(--c4)}.step h3 i{color:#10131c}
+.stat{border-top:3px solid var(--acc)}.stat:nth-child(2){border-top-color:var(--c2)}.stat:nth-child(3){border-top-color:var(--c3)}.stat:nth-child(4){border-top-color:var(--c4)}
+.pv .pb:nth-child(2){border-left:4px solid var(--c2)}.pv .pb:nth-child(3){border-left:4px solid var(--c3)}
+.col2{order:0}
 .themes{margin-left:auto;display:flex;gap:8px}
 .dot{width:26px;height:26px;padding:0;border-radius:50%;border:2px solid var(--line)}
 .dot:hover{background:inherit}
@@ -118,8 +184,8 @@ tbody tr:hover td{background:var(--soft)}
 </head>
 <body>
 <main>
-<div class="hero"><div class="logo">🖨️</div><div><h1>Precificação de peças</h1>
-<p class="sub">Calcule o custo de cada impressão, guarde o preço de venda e acompanhe o lucro.</p></div><div class="themes" id="themes"><button type="button" class="dot" data-th="laranja" style="background:#ff8a3d" aria-label="Tema laranja" title="Laranja"></button><button type="button" class="dot" data-th="royal" style="background:#4169e1" aria-label="Tema azul royal" title="Azul royal"></button><button type="button" class="dot" data-th="esmeralda" style="background:#2dd4a0" aria-label="Tema esmeralda" title="Esmeralda"></button><button type="button" class="dot" data-th="roxo" style="background:#a78bfa" aria-label="Tema roxo" title="Roxo"></button></div></div>
+<div class="hero"><div class="logo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Impressora 3D"><path d="M7 27V6h18v21"/><path d="M7 12h18"/><rect x="13" y="12" width="6" height="4"/><path d="M16 16v3"/><path d="M5 27h22"/><path d="M10 23h12"/></svg></div><div><h1>Precificação de peças</h1>
+<p class="sub">Calcule o custo de cada impressão, guarde o preço de venda e acompanhe o lucro.</p></div><div class="themes" id="themes"><button type="button" class="dot" data-th="laranja" style="background:#ff8a3d" aria-label="Tema laranja" title="Laranja"></button><button type="button" class="dot" data-th="royal" style="background:#4169e1" aria-label="Tema azul royal" title="Azul royal"></button><button type="button" class="dot" data-th="esmeralda" style="background:#2dd4a0" aria-label="Tema esmeralda" title="Esmeralda"></button><button type="button" class="dot" data-th="roxo" style="background:#a78bfa" aria-label="Tema roxo" title="Roxo"></button><button type="button" class="dot" data-th="claro" style="background:#f4f1ec" aria-label="Tema claro" title="Claro"></button></div></div>
 <div class="stats" id="stats"></div>
 <button type="button" id="edge" aria-label="Abrir menu de seções"></button><div class="layout"><nav id="nav" aria-label="Seções"><div class="nt">Seções</div><button type="button" data-t="nova">🧾 Nova peça</button><button type="button" data-t="salvas">📦 Peças salvas</button><button type="button" data-t="canais">🛒 Canais e taxas</button><button type="button" data-t="estoque">🧵 Estoque de filamento</button><button type="button" data-t="roi">📈 ROI da impressora</button><button type="button" data-t="prop">📄 Proposta</button><button type="button" data-t="painel">📊 Painel</button><button type="button" data-t="maq">⚙️ Minha máquina</button></nav><div class="panes">
 
@@ -130,7 +196,7 @@ tbody tr:hover td{background:var(--soft)}
 <label>Preço do kWh (R$)<input id="kwh" type="number" min="0" step="0.01" inputmode="decimal"></label>
 <label>Filamento, preço do kg (R$)<input id="kg" type="number" min="0" step="0.01" inputmode="decimal"></label>
 <label>Hora da máquina (R$/h)<input id="hora" type="number" min="0" step="0.01" inputmode="decimal"></label>
-<label>Preço sugerido: vezes o custo<input id="mult" type="number" min="1" step="0.1" inputmode="decimal"></label>
+<label>Mão de obra (R$/hora)<input id="mo" type="number" min="0" step="0.01" inputmode="decimal"></label>
 </div>
 <p class="hint">Hora da máquina é o desgaste e o lucro pelo tempo de uso, sem a luz. Fica salvo neste aparelho.</p>
 </section>
@@ -139,6 +205,7 @@ tbody tr:hover td{background:var(--soft)}
 <h2>🧾 Nova peça</h2>
 <div id="ebar" style="display:none;margin-bottom:12px;padding:10px 12px;border-radius:10px;border:1px dashed var(--acc)"></div>
 <div class="seg" role="group" aria-label="Tipo de impressão"><button type="button" id="mu" aria-pressed="true">Unidade</button><button type="button" id="mb" aria-pressed="false">Bandeja</button></div>
+<div class="two"><div class="col1">
 <div class="grid">
 <label>Nome<input id="nome" type="text" placeholder="Chaveiro"></label>
 <label><span id="lh">Horas</span><input id="h" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label>
@@ -148,6 +215,20 @@ tbody tr:hover td{background:var(--soft)}
 <label>Preço de venda (cada, R$)<input id="venda" type="number" min="0" step="0.01" inputmode="decimal" placeholder="12"></label>
 <label><span id="lman">Custo manual (cada, R$)</span><input id="manual" type="number" min="0" step="0.01" inputmode="decimal" placeholder="opcional"></label>
 </div>
+<div class="fc"><h3>Mão de obra e custos extras</h3><div class="grid">
+<label>Preparo e pós-processamento (min por peça)<input id="mom" type="number" min="0" step="1" inputmode="numeric" placeholder="10"></label>
+<label>Custos extras manuais (R$ por peça)<input id="cex" type="number" min="0" step="0.01" inputmode="decimal" placeholder="1,00"></label>
+<label>Margem de falha (%)<input id="falha" type="number" min="0" step="0.5" inputmode="decimal" value="5"></label>
+</div><p class="hint">A mão de obra usa o valor da sua hora em Minha máquina. Extras: lixa, embalagem, etiqueta. A falha cobre impressões perdidas e suportes.</p></div>
+<div class="fc"><h3>Formação de preço e taxas</h3>
+<div class="seg" role="group" aria-label="Tipo de cálculo"><button type="button" id="pmk" aria-pressed="true">% sobre o custo</button><button type="button" id="pmg" aria-pressed="false">% sobre a venda</button></div>
+<div class="grid">
+<label><span id="lpv">Quanto quero ganhar sobre o custo (%)</span><input id="pvp" type="number" min="0" step="1" inputmode="decimal" value="100"></label>
+<label>Taxa do marketplace ou cartão (%)<input id="txp" type="number" min="0" max="90" step="0.1" inputmode="decimal" value="0"></label>
+<label>Taxa fixa por venda (R$)<input id="txf" type="number" min="0" step="0.01" inputmode="decimal" value="0"></label>
+</div>
+<div class="row" id="presets" style="margin-top:10px"></div>
+<p class="hint">Cálculo por dentro: as taxas entram no preço sugerido, então o lucro desejado fica protegido. Os atalhos usam as taxas da aba Canais e taxas.</p></div>
 <label style="margin-top:12px;max-width:340px">Carretel de filamento (opcional)<select id="spool"></select></label>
 <p class="hint">Ao escolher um carretel, o preço do kg vem dele e as gramas gastas são descontadas do estoque quando você salva a peça.</p>
 <details class="ex" open><summary>Adicionais por peça (corrente, argola, abridor...)</summary>
@@ -156,10 +237,14 @@ tbody tr:hover td{background:var(--soft)}
 <datalist id="exdl"></datalist>
 <p class="hint">Coloque o valor de cada item por peça. Ele entra no custo de cada e é multiplicado na simulação da bandeja. Itens já usados ficam na lista de sugestões.</p>
 </details>
+</div>
+<div class="col2"><div class="sumbox">
 <div class="pv" id="pv"></div>
 <div class="res" id="res"></div>
-<div class="row"><button class="p" id="salvar">Salvar peça</button><button id="limpar">Limpar campos</button></div>
-<p class="hint">Se preencher o custo manual, ele substitui o cálculo.</p>
+<div id="cbar"></div><div id="det"></div>
+<div class="row"><button class="p" id="salvar">Salvar peça</button><button id="limpar">Limpar campos</button><button type="button" id="usug">Usar preço sugerido</button></div>
+<p class="hint">Se preencher o custo manual, ele substitui só energia, filamento e hora da máquina. Mão de obra, falha, extras e adicionais continuam somados.</p>
+</div></div></div>
 </section>
 
 <section class="card sec" id="s-canais">
@@ -230,6 +315,7 @@ tbody tr:hover td{background:var(--soft)}
 </section>
 </div></div>
 </main>
+<div id="mini"></div>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -239,15 +325,30 @@ try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if(d&&d.cfg&&A
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}statsRender()}
 function statsRender(){
   const it=S.items||[];let L=0;
-  it.forEach(i=>{L+=(i.venda-i.custo)*i.qtd});
-  const mg=it.length?it.reduce((s,i)=>s+(i.venda>0?(i.venda-i.custo)/i.venda*100:0),0)/it.length:0;
+  it.forEach(i=>{L+=lu(i)*i.qtd});
+  const mg=it.length?it.reduce((s,i)=>s+(i.venda>0?lu(i)/i.venda*100:0),0)/it.length:0;
   const st=(S.spools||[]).reduce((s,x)=>s+x.rest,0);
   $("stats").innerHTML=`<div class="stat"><b>${it.length}</b><span>Peças cadastradas</span></div><div class="stat"><b class="${L>=0?"pos":"neg"}">${R(L)}</b><span>Lucro das peças salvas</span></div><div class="stat"><b>${mg.toFixed(0)}%</b><span>Margem média</span></div><div class="stat"><b>${(st/1000).toFixed(2).replace(".",",")} kg</b><span>Filamento em estoque</span></div>`;
 }
 const R=v=>(isFinite(v)?v:0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-const n=id=>parseFloat($(id).value)||0;
+function ev(s){
+  s=String(s).replace(/,/g,".").replace(/\s+/g,"");
+  if(!s||!/^[0-9+\-*\/().]+$/.test(s))return 0;
+  let p=0;
+  function ex(){let v=tm();while(s[p]==="+"||s[p]==="-"){const o=s[p++];const r=tm();v=o==="+"?v+r:v-r}return v}
+  function tm(){let v=fc();while(s[p]==="*"||s[p]==="/"){const o=s[p++];const r=fc();v=o==="*"?v*r:v/r}return v}
+  function fc(){
+    if(s[p]==="-"){p++;return -fc()}
+    if(s[p]==="+"){p++;return fc()}
+    if(s[p]==="("){p++;const v=ex();if(s[p]===")")p++;return v}
+    const m=/^\d*\.?\d*/.exec(s.slice(p));p+=m[0].length;return parseFloat(m[0])||0;
+  }
+  const v=ex();return isFinite(v)?v:0;
+}
+const n=id=>ev($(id).value);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const cfgIds=["w","kwh","kg","hora","mult"];
+const cfgIds=["w","kwh","kg","hora","mo"];
+if(S.cfg.mo===undefined)S.cfg.mo=15;
 cfgIds.forEach(k=>{$(k).value=S.cfg[k];$(k).addEventListener("input",()=>{S.cfg[k]=n(k);save();calc()})});
 
 function calc(){
@@ -258,8 +359,15 @@ function calc(){
   const auto=luz+fil+maq, man=$("manual").value!=="";
   const tot=man?n("manual"):auto;
   const ext=EX.reduce((s,x)=>s+(x.v||0),0);
-  const custo=(tray?tot/q:tot)+ext, venda=n("venda");
-  const lucro=(venda-custo)*q, mg=venda>0?(venda-custo)/venda*100:0;
+  const base=tray?tot/q:tot, falhaV=base*n("falha")/100, moV=n("mom")/60*(c.mo||0), cexV=n("cex");
+  const custo=base+falhaV+ext+moV+cexV, venda=n("venda");
+  const tp=n("txp")/100, tf=n("txf"), pp=n("pvp")/100;
+  const sug=PMODE==="k"?(custo*(1+pp)+tf)/Math.max(0.01,1-tp):(custo+tf)/Math.max(0.01,1-tp-pp);
+  LASTSUG=sug;
+  $("taxinfo").innerHTML="Taxa aplicada: <b>"+String(+(tp*100).toFixed(2)).replace(".",",")+"%</b> + <b>"+R(tf)+"</b> por venda. <button type=\"button\" data-go=\"canais\">Mudar em Canais e taxas</button>";
+  const pv=venda>0?venda:sug, taxaV=pv*tp+tf, lucroL=pv-taxaV-custo;
+  $("mini").innerHTML=`<div><span>Preço sugerido</span><b>${R(sug)}</b></div><div><span>Lucro líquido</span><b class="${lucroL>=0?"pos":"neg"}">${R(lucroL)}</b></div><button type="button" class="p" data-a="save">${$("salvar").textContent}</button>`;
+  const lucro=(venda-venda*tp-tf-custo)*q, mg=venda>0?(venda-venda*tp-tf-custo)/venda*100:0;
   const cls=lucro>=0?"pos":"neg";
   $("res").innerHTML=
    `<div><b>${R(luz)}</b><span>Energia${sf}</span></div>`+
@@ -268,16 +376,19 @@ function calc(){
    `<div><b>${R(ext)}</b><span>Adicionais (cada)</span></div><div><b>${R(custo)}</b><span>Custo de cada${man?" (manual)":""}</span></div>`+
    `<div><b>${R(custo*c.mult)}</b><span>Preço sugerido</span></div>`+
    venda>0?`<div><b class="${cls}">${R(lucro)}</b><span>Lucro total · margem ${mg.toFixed(0)}%</span></div>`:"";
-  $("pv").innerHTML=`<div class="pb"><span>Custo de cada peça${man?" (manual)":""}</span><b>${R(custo)}</b></div>`+(q>1?`<div class="pb t2"><span>Custo total · ${q} peças</span><b>${R(custo*q)}</b></div>`:"")+`<div class="pb sug"><span>Preço sugerido (cada)</span><b>${R(custo*c.mult)}</b></div>`;
+  $("pv").innerHTML=`<div class="pb" style="grid-column:1/-1"><span>Preço de venda sugerido (cada)</span><b>${R(sug)}</b></div><div class="pb t2"><span>Custo total real${man?" (manual)":""}</span><b>${R(custo)}</b></div><div class="pb sug"><span>Lucro líquido real${venda>0?"":" (no sugerido)"}</span><b class="${lucroL>=0?"pos":"neg"}">${R(lucroL)}</b><span>Margem real ${pv>0?(lucroL/pv*100).toFixed(0):0}%</span></div>`;
+  const parts=[["Filamento",man?0:(tray?fil/q:fil),"#d99a4e"],["Máquina e energia",man?base:(tray?(luz+maq)/q:(luz+maq)),"#6f93b8"],["Falha",falhaV,"#c25b4e"],["Mão de obra",moV,"#8f7fb3"],["Extras",ext+cexV,"#639f83"],["Taxas",taxaV,"#b8a552"],["Lucro",Math.max(0,lucroL),"var(--acc)"]];
+  $("cbar").innerHTML=pv>0&&custo>0?`<div class="vchart">`+parts.map(p=>{const h=Math.max(0,p[1])/pv*100;return `<div class="vc"><b>${R(p[1])}</b><div class="vb"><i style="height:${Math.max(h,1)}%;background:${p[2]}"></i></div><span>${p[0]}</span><em>${h.toFixed(0)}%</em></div>`}).join("")+`</div>`:`<p class="hint">Preencha o tempo e o filamento da peça para ver o gráfico.</p>`;
+  $("det").innerHTML=`<p class="gh" style="margin:14px 0 4px">Detalhamento (cada peça${venda>0?"":", no preço sugerido"})</p>`+parts.map(p=>`<div class="dl"><span>${p[0]}</span><b>${R(p[1])}</b></div>`).join("")+(q>1?`<div class="dl"><span>Custo total · ${q} peças</span><b>${R(custo*q)}</b></div><div class="dl"><span>Lucro líquido total · ${q} peças</span><b>${R(lucroL*q)}</b></div>`:"");
   chCalc(custo,venda);
-  return {custo,venda,q,luz,fil,maq,hrs:tray?hrs/q:hrs,g:tray?g/q:g};
+  return {custo,venda,q,luz,fil,maq,hrs:tray?hrs/q:hrs,g:tray?g/q:g,taxa:venda*tp+tf};
 }
 const CH0=[{n:"Venda direta",p:0,f:0},{n:"Shopee",p:20,f:4},{n:"Mercado Livre",p:14,f:6},{n:"Amazon",p:15,f:0}];
 S.cfg.canais=Array.isArray(S.cfg.canais)?S.cfg.canais:CH0;
 function chBuild(){
   $("chb").innerHTML=S.cfg.canais.map((c,i)=>`<tr><td><input data-c="${i}" data-k="n" value="${esc(c.n)}" aria-label="Nome do canal"></td><td><input type="number" min="0" max="90" step="0.1" data-c="${i}" data-k="p" value="${c.p}" aria-label="Taxa em porcentagem"></td><td><input type="number" min="0" step="0.01" data-c="${i}" data-k="f" value="${c.f}" aria-label="Taxa fixa em reais"></td><td id="cl${i}"></td><td id="cm${i}"></td><td id="cp${i}"></td></tr>`).join("");
 }
-$("chb").addEventListener("input",e=>{const t=e.target,i=t.dataset.c;if(i===undefined)return;S.cfg.canais[i][t.dataset.k]=t.dataset.k==="n"?t.value:(parseFloat(t.value)||0);save();calc()});
+$("chb").addEventListener("input",e=>{const t=e.target,i=t.dataset.c;if(i===undefined)return;S.cfg.canais[i][t.dataset.k]=t.dataset.k==="n"?t.value:(parseFloat(t.value)||0);save();presetBuild();calc()});
 $("meta").addEventListener("input",()=>calc());$("marg").addEventListener("input",()=>calc());
 function chCalc(c,v){
   if(!$("cl0"))return;
@@ -309,7 +420,7 @@ $("rp").addEventListener("input",()=>{S.cfg.rp=n("rp");save();roiRender()});
 $("rh").addEventListener("change",()=>{S.cfg.rh=$("rh").checked;save();roiRender()});
 function roiRender(){
   const P=n("rp");let L=0,H=0,first=null;
-  S.items.forEach(i=>{L+=(i.venda-i.custo)*i.qtd;H+=(i.hrs||0)*i.qtd;if(i.data&&(!first||i.data<first))first=i.data});
+  S.items.forEach(i=>{L+=lu(i)*i.qtd;H+=(i.hrs||0)*i.qtd;if(i.data&&(!first||i.data<first))first=i.data});
   const ret=L+($("rh").checked?H*S.cfg.hora:0), falta=Math.max(0,P-ret), pct=P>0?Math.min(100,ret/P*100):0;
   let prev="—";
   if(P>0&&falta===0)prev="Já se pagou";
@@ -317,6 +428,49 @@ function roiRender(){
   $("roi").innerHTML=`<div><b>${R(ret)}</b><span>Retorno acumulado</span></div><div><b>${R(falta)}</b><span>Falta para se pagar</span></div><div><b>${pct.toFixed(0)}%</b><span>Progresso</span></div><div><b>${prev}</b><span>Previsão no ritmo atual</span></div>`;
   $("rbar").style.width=pct+"%";
 }
+function layoutNova(){
+  const L=id=>$(id).closest("label"),col=document.querySelector(".col1");
+  const sp=L("spool"),spH=sp.nextElementSibling,ex=document.querySelector("details.ex");
+  const mk=(num,tit,els)=>{const d=document.createElement("div");d.className="step s"+num;d.innerHTML=`<h3><i>${num}</i>${tit}</h3>`;const g=document.createElement("div");g.className="grid";els.forEach(e=>g.appendChild(e));d.appendChild(g);return d};
+  const hp=document.createElement("p");hp.className="hint";
+  hp.innerHTML="<b>Como escolher:</b> “% sobre o custo” é quanto você quer ganhar por cima do que gastou (custo R$ 6 com 100% dá R$ 12). “% sobre a venda” é a parte do preço que vira lucro (50% também dá R$ 12). As taxas da aba Canais e taxas entram por dentro do preço.";
+  const tip=document.createElement("p");tip.className="hint";
+  tip.textContent="Dica: nos campos de número dá para somar e subtrair, por exemplo 12+8,5 para duas peças de um conjunto.";
+  const s1=mk(1,"Peça",[L("nome"),L("q")]);
+  const s2=mk(2,"Material e tempo",[L("h"),L("m"),L("g"),sp,spH]);
+  const s3=mk(3,"Trabalho e extras",[L("mom"),L("cex"),L("falha"),L("manual"),ex]);
+  const ti=document.createElement("p");ti.className="hint";ti.id="taxinfo";
+  const s4=mk(4,"Preço de venda",[$("pmk").parentNode,L("pvp"),L("venda"),ti,hp]);
+  const tb=document.createElement("div");tb.className="fc";tb.innerHTML="<h3>Taxa aplicada nas suas peças</h3>";
+  const tg=document.createElement("div");tg.className="grid";[L("txp"),L("txf")].forEach(e=>tg.appendChild(e));tb.appendChild(tg);tb.appendChild($("presets"));
+  const th=document.createElement("p");th.className="hint";th.textContent="Escolha o canal onde vai vender. O preço sugerido e o lucro líquido da aba Nova peça usam essa taxa.";tb.appendChild(th);
+  const cs=$("s-canais");cs.insertBefore(tb,cs.children[1]);
+  const wrapA=document.createElement("div");wrapA.className="steps";[s1,s2].forEach(s=>wrapA.appendChild(s));
+  const wrapB=document.createElement("div");wrapB.className="steps";[s3,s4].forEach(s=>wrapB.appendChild(s));
+  col.innerHTML="";col.appendChild(tip);col.appendChild(wrapA);col.appendChild(document.querySelector(".col2"));col.appendChild(wrapB);
+  const inf=document.createElement("div");inf.className="info";inf.innerHTML="<h3>Para onde vai o dinheiro</h3><p class=\"hint\">Cada coluna é uma parte do preço de venda de uma peça.</p>";inf.appendChild($("cbar"));inf.appendChild($("det"));col.appendChild(inf);
+}
+function navIcons(){
+  const P={nova:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>',salvas:'<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',canais:'<path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.3"/>',estoque:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/>',roi:'<path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/>',prop:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',painel:'<path d="M5 20V10M12 20V4M19 20v-7"/>',maq:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'};
+  document.querySelectorAll("#nav button").forEach(b=>{const k=b.dataset.t;if(P[k])b.insertAdjacentHTML("afterbegin",`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`)});
+}
+function initEv(){
+  document.querySelectorAll("h2,#nav button").forEach(e=>{e.textContent=e.textContent.replace(/^[^A-Za-zÀ-ÿ0-9]+/,"")});
+  ["h","m","g","q","venda","manual","mom","cex","falha","pvp","txp","txf"].forEach(k=>{
+    const e=$(k);e.type="text";e.inputMode="decimal";["min","max","step"].forEach(a=>e.removeAttribute(a));
+    const sm=document.createElement("small");sm.className="evr";e.parentNode.appendChild(sm);
+    e.addEventListener("input",()=>{const t=e.value;sm.textContent=/[+\-*\/()]/.test(t.replace(/^\s*-/,""))?"= "+String(+ev(t).toFixed(3)).replace(".",","):""});
+  });
+}
+$("mini").addEventListener("click",e=>{if(e.target.dataset.a==="save")$("salvar").click()});
+document.addEventListener("click",e=>{const g=e.target.dataset&&e.target.dataset.go;if(g){go(g);try{location.hash=g}catch(x){}window.scrollTo(0,0)}});
+let PMODE="k",LASTSUG=0;
+function lu(i){return i.venda-(i.taxa||0)-i.custo}
+function setPM(m){PMODE=m;$("pmk").setAttribute("aria-pressed",m==="k");$("pmg").setAttribute("aria-pressed",m==="g");$("lpv").textContent=m==="k"?"Quanto quero ganhar sobre o custo (%)":"Quanto da venda deve virar lucro (%)";$("pvp").value=m==="k"?100:30;calc()}
+$("pmk").onclick=()=>setPM("k");$("pmg").onclick=()=>setPM("g");
+function presetBuild(){$("presets").innerHTML=S.cfg.canais.map((x,i)=>`<button type="button" data-pr="${i}">${esc(x.n)} ${x.p}%${x.f?" + "+R(x.f):""}</button>`).join("")}
+$("presets").addEventListener("click",e=>{const i=e.target.dataset.pr;if(i===undefined)return;const x=S.cfg.canais[i];$("txp").value=x.p;$("txf").value=x.f;calc()});
+$("usug").onclick=()=>{$("venda").value=LASTSUG.toFixed(2);calc()};
 let EDIT=null;
 function setEditBanner(){
   const it=EDIT?S.items.find(x=>x.id===EDIT):null;
@@ -332,7 +486,9 @@ function editItem(id){
   $("g").value=+(i.g||0).toFixed(2)||"";$("q").value=i.qtd||1;$("venda").value=i.venda||"";
   EX=(i.ex||[]).map(x=>({n:x.n,v:x.v}));exRender();
   const exs=EX.reduce((s,x)=>s+(x.v||0),0);
-  $("manual").value=i.man?+(i.custo-exs).toFixed(2):"";
+  const moU=(i.mom||0)/60*(S.cfg.mo||0);
+  $("manual").value=i.man?+Math.max(0,(i.custo-exs-moU-(i.cex||0))/(1+(i.falha||0)/100)).toFixed(2):"";
+  $("mom").value=i.mom||"";$("cex").value=i.cex||"";$("falha").value=i.falha!==undefined?i.falha:5;$("txp").value=i.tp||0;$("txf").value=i.tf||0;
   $("spool").value="";
   setEditBanner();go("nova");calc();window.scrollTo(0,0);
 }
@@ -373,7 +529,7 @@ function bars(el,data,fmt){
 }
 function dashRender(){
   const m={},p={};
-  S.items.forEach(i=>{const l=(i.venda-i.custo)*i.qtd;const k=(i.data||"").slice(0,7)||"sem data";m[k]=(m[k]||0)+l;p[i.nome]=(p[i.nome]||0)+l});
+  S.items.forEach(i=>{const l=lu(i)*i.qtd;const k=(i.data||"").slice(0,7)||"sem data";m[k]=(m[k]||0)+l;p[i.nome]=(p[i.nome]||0)+l});
   bars("g1",Object.entries(p).map(([l,v])=>({l,v})).sort((a,b)=>b.v-a.v).slice(0,8),R);
   bars("g2",Object.entries(m).sort().map(([l,v])=>({l:l.split("-").reverse().join("/"),v})),R);
 }
@@ -399,7 +555,7 @@ function setMode(m){
   calc();
 }
 $("mu").onclick=()=>setMode("u");$("mb").onclick=()=>setMode("b");
-["nome","h","m","g","q","venda","manual"].forEach(k=>$(k).addEventListener("input",calc));
+["nome","h","m","g","q","venda","manual","mom","cex","falha","pvp","txp","txf"].forEach(k=>$(k).addEventListener("input",calc));
 
 $("salvar").onclick=()=>{
   const r=calc(), nome=$("nome").value.trim();
@@ -407,12 +563,12 @@ $("salvar").onclick=()=>{
   const ex=EX.filter(x=>x.n.trim()||x.v).map(x=>({n:x.n.trim(),v:x.v||0}));
   S.cat=S.cat||{};ex.forEach(x=>{if(x.n)S.cat[x.n]=x.v});
   const man=$("manual").value!=="";
-  const obj={nome,qtd:r.q,custo:r.custo,venda:r.venda,hrs:r.hrs,g:r.g,ex,man};
+  const obj={nome,qtd:r.q,custo:r.custo,venda:r.venda,hrs:r.hrs,g:r.g,ex,man,taxa:r.taxa,tp:n("txp"),tf:n("txf"),mom:n("mom"),cex:n("cex"),falha:n("falha")};
   const old=EDIT?S.items.find(x=>x.id===EDIT):null;
   if(old)Object.assign(old,obj);else S.items.unshift(Object.assign({id:Date.now(),data:new Date().toISOString().slice(0,10)},obj));
   const sp=spFind();if(sp&&!old)sp.rest=Math.max(0,sp.rest-r.g*r.q);EDIT=null;setEditBanner();save();render();spRender();clearFields();
 };
-function clearFields(){["nome","h","m","g","venda","manual"].forEach(k=>$(k).value="");$("q").value=1;EX=[];exRender();calc()}
+function clearFields(){["nome","h","m","g","venda","manual"].forEach(k=>$(k).value="");$("q").value=1;["mom","cex"].forEach(k=>$(k).value="");EX=[];exRender();calc()}
 $("limpar").onclick=clearFields;
 
 function render(){
@@ -420,7 +576,7 @@ function render(){
   $("thb").textContent="Bandeja de "+N+": custo";$("thl").textContent="Bandeja de "+N+": lucro";
   if(!S.items.length){tb.innerHTML='<tr><td colspan="8" class="empty">Nenhuma peça salva ainda. Preencha o formulário acima e salve.</td></tr>';return}
   tb.innerHTML=S.items.map(i=>{
-    const l=i.venda-i.custo, mg=i.venda>0?l/i.venda*100:0, c=l>=0?"pos":"neg";
+    const l=lu(i), mg=i.venda>0?l/i.venda*100:0, c=l>=0?"pos":"neg";
     return `<tr><td>${esc(i.nome)}${i.ex&&i.ex.length?'<br><small class="hint">+ '+esc(i.ex.map(x=>x.n||"item").join(", "))+'</small>':""}</td><td>${R(i.custo)}</td><td>${R(i.venda)}</td><td class="${c}">${R(l)}</td><td>${mg.toFixed(0)}%</td><td>${R(i.custo*N)}</td><td class="${c}">${R(l*N)}</td><td><button data-e="${i.id}" aria-label="Editar ${esc(i.nome)}">Editar</button> <button data-d="${i.id}" aria-label="Apagar ${esc(i.nome)}">Apagar</button></td></tr>`}).join("");
 }
 $("sim").addEventListener("input",render);
@@ -442,7 +598,7 @@ $("lista").addEventListener("click",e=>{
 $("csv").onclick=()=>{
   const h="data;peca;qtd;horas;gramas;custo_cada;venda_cada;lucro_un";
   const f=v=>String(v).replace(".",",");
-  const rows=S.items.map(i=>[i.data,'"'+i.nome.replace(/"/g,'""')+'"',i.qtd,f(i.hrs.toFixed(2)),f(i.g),f(i.custo.toFixed(2)),f(i.venda.toFixed(2)),f((i.venda-i.custo).toFixed(2))].join(";"));
+  const rows=S.items.map(i=>[i.data,'"'+i.nome.replace(/"/g,'""')+'"',i.qtd,f(i.hrs.toFixed(2)),f(i.g),f(i.custo.toFixed(2)),f(i.venda.toFixed(2)),f(lu(i).toFixed(2))].join(";"));
   const b=new Blob(["\ufeff"+[h].concat(rows).join("\n")],{type:"text/csv"});
   const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="pecas-3d.csv";a.click();
 };
@@ -457,9 +613,9 @@ $("rest").onclick=()=>{
     S=d;S.cfg.canais=Array.isArray(S.cfg.canais)?S.cfg.canais:CH0;save();chBuild();spRender();cfgIds.forEach(k=>$(k).value=S.cfg[k]);render();calc()}
   catch(e){alert("Esse backup não é válido.")}
 };
-render();exRender();chBuild();spRender();calc();
+layoutNova();initEv();navIcons();render();exRender();chBuild();spRender();presetBuild();calc();
 const SEC={maq:"s-maq",nova:"s-nova",canais:"s-canais",salvas:"s-salvas",estoque:"s-estoque",roi:"s-roi",prop:"s-prop",painel:"s-painel"};
-function go(k){if(!SEC[k])k="nova";if(k==="roi")roiRender();if(k==="prop")propRender();if(k==="painel")dashRender();document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("on",s.id===SEC[k]));document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.t===k))}
+function go(k){if(!SEC[k])k="nova";$("mini").style.display=k==="nova"?"flex":"none";if(k==="nova"||k==="canais")presetBuild();if(k==="roi")roiRender();if(k==="prop")propRender();if(k==="painel")dashRender();document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("on",s.id===SEC[k]));document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.t===k))}
 const nav=$("nav"),edge=$("edge");
 const openNav=()=>nav.classList.add("open"),closeNav=()=>nav.classList.remove("open");
 edge.addEventListener("mouseenter",openNav);edge.addEventListener("click",openNav);edge.addEventListener("focus",openNav);

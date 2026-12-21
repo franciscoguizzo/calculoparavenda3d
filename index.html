@@ -176,6 +176,7 @@ th{text-transform:none;letter-spacing:0;font-size:.8rem;color:var(--mute)}
 .stat{border-top:3px solid var(--acc)}.stat:nth-child(2){border-top-color:var(--c2)}.stat:nth-child(3){border-top-color:var(--c3)}.stat:nth-child(4){border-top-color:var(--c4)}
 .pv .pb:nth-child(2){border-left:4px solid var(--c2)}.pv .pb:nth-child(3){border-left:4px solid var(--c3)}
 .col2{order:0}
+.vb{overflow:hidden}
 .themes{margin-left:auto;display:flex;gap:8px}
 .dot{width:26px;height:26px;padding:0;border-radius:50%;border:2px solid var(--line)}
 .dot:hover{background:inherit}
@@ -378,7 +379,7 @@ function calc(){
    venda>0?`<div><b class="${cls}">${R(lucro)}</b><span>Lucro total · margem ${mg.toFixed(0)}%</span></div>`:"";
   $("pv").innerHTML=`<div class="pb" style="grid-column:1/-1"><span>Preço de venda sugerido (cada)</span><b>${R(sug)}</b></div><div class="pb t2"><span>Custo total real${man?" (manual)":""}</span><b>${R(custo)}</b></div><div class="pb sug"><span>Lucro líquido real${venda>0?"":" (no sugerido)"}</span><b class="${lucroL>=0?"pos":"neg"}">${R(lucroL)}</b><span>Margem real ${pv>0?(lucroL/pv*100).toFixed(0):0}%</span></div>`;
   const parts=[["Filamento",man?0:(tray?fil/q:fil),"#d99a4e"],["Máquina e energia",man?base:(tray?(luz+maq)/q:(luz+maq)),"#6f93b8"],["Falha",falhaV,"#c25b4e"],["Mão de obra",moV,"#8f7fb3"],["Extras",ext+cexV,"#639f83"],["Taxas",taxaV,"#b8a552"],["Lucro",Math.max(0,lucroL),"var(--acc)"]];
-  $("cbar").innerHTML=pv>0&&custo>0?`<div class="vchart">`+parts.map(p=>{const h=Math.max(0,p[1])/pv*100;return `<div class="vc"><b>${R(p[1])}</b><div class="vb"><i style="height:${Math.max(h,1)}%;background:${p[2]}"></i></div><span>${p[0]}</span><em>${h.toFixed(0)}%</em></div>`}).join("")+`</div>`:`<p class="hint">Preencha o tempo e o filamento da peça para ver o gráfico.</p>`;
+  $("cbar").innerHTML=pv>0&&custo>0?`<div class="vchart">`+parts.map(p=>{const h=Math.max(0,p[1])/pv*100,bh=Math.max(0,p[1])/Math.max(...parts.map(q=>Math.max(0,q[1])),0.01)*100;return `<div class="vc"><b>${R(p[1])}</b><div class="vb"><i style="height:${Math.max(bh,1)}%;background:${p[2]}"></i></div><span>${p[0]}</span><em>${h.toFixed(0)}%</em></div>`}).join("")+`</div>`+(venda>0&&venda<custo?`<p class="hint" style="color:var(--bad)">O preço de venda está abaixo do custo, então a venda não cobre os gastos.</p>`:""):`<p class="hint">Preencha o tempo e o filamento da peça para ver o gráfico.</p>`;
   $("det").innerHTML=`<p class="gh" style="margin:14px 0 4px">Detalhamento (cada peça${venda>0?"":", no preço sugerido"})</p>`+parts.map(p=>`<div class="dl"><span>${p[0]}</span><b>${R(p[1])}</b></div>`).join("")+(q>1?`<div class="dl"><span>Custo total · ${q} peças</span><b>${R(custo*q)}</b></div><div class="dl"><span>Lucro líquido total · ${q} peças</span><b>${R(lucroL*q)}</b></div>`:"");
   chCalc(custo,venda);
   return {custo,venda,q,luz,fil,maq,hrs:tray?hrs/q:hrs,g:tray?g/q:g,taxa:venda*tp+tf};
